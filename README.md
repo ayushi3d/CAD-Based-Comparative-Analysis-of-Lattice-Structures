@@ -370,7 +370,7 @@ The suitability of a lattice architecture for any application depends on its mec
 ### Additive Manufacturing
 
 - Export both CAD models into STL format.
-- Evaluate printability using an appropriate slicer.
+- Evaluate printability using an appropriate slicer
 - Fabricate both architectures using FDM.
 - Compare actual filament consumption and print time.
 - Investigate support requirements and dimensional accuracy.
