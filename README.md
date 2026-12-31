@@ -1,4 +1,3 @@
-# CAD-Based-Comparative-Analysis-of-Lattice-Structures
 # CAD-Based Design and Comparative Analysis of Lattice Structures
 
 **Simple Cubic (SC) vs Octet-Truss**
@@ -143,85 +142,78 @@ The common nominal envelope and strut diameter provide a basis for comparing the
 
 ## 7. CAD Modelling and Analysis Workflow
 
-The project follows a systematic geometry-first comparative workflow, beginning with lattice architecture selection and progressing towards CAD-based analysis and future additive manufacturing evaluation.
+The project follows a systematic CAD-based comparative workflow. It begins with the selection and modelling of two lattice architectures, followed by geometric inspection, CAD property extraction, comparative calculations, and data validation.
+
+The validated CAD models will subsequently provide the basis for future FDM fabrication and mechanical evaluation.
+
+### Workflow Diagram
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B["1. Selection of Lattice Architectures"]
-    B --> C["2. CAD Modelling in Autodesk Fusion 360"]
+    A([Start]) --> B["1. Select Lattice Architectures"]
+    B --> C["2. Create CAD Models in Fusion 360"]
     C --> D["3. Define Common Design Parameters"]
-    D --> E["4. Geometric Inspection"]
-    E --> F["5. CAD Property Extraction"]
-    F --> G["6. Comparative Calculations"]
-    G --> H["7. Result Interpretation"]
+    D --> E["4. Inspect Lattice Geometry"]
 
-    H --> I{"Geometry and CAD Data Validated?"}
-    I -->|No| J["Review Geometry, Units and CAD Properties"]
+    E --> F["5. Extract CAD Properties"]
+    F --> G["6. Calculate Comparative Parameters"]
+    G --> H["7. Compare SC and Octet-Truss"]
+
+    H --> I{"Are Geometry and CAD Data Validated?"}
+
+    I -->|No| J["Review Geometry, Units, Body Selection and Junctions"]
     J --> E
 
-    I -->|Yes| K["Validated Geometric Comparison"]
-    K --> L["8. Future Manufacturing Evaluation"]
-    L --> M["STL Export and Slicing"]
-    M --> N["FDM Fabrication"]
-    N --> O["Printability and Dimensional Assessment"]
-    O --> P["Future Mechanical Testing"]
-    P --> Q([Final Comparative Evaluation])
+    I -->|Yes| K["Finalize Geometric Comparison"]
+
+    K --> L["8. Export Validated Models as STL"]
+    L --> M["9. Slicing and Printability Assessment"]
+    M --> N["10. FDM Fabrication"]
+    N --> O["11. Dimensional and Defect Inspection"]
+    O --> P["12. Mechanical Testing"]
+    P --> Q["Final Comparative Evaluation"]
 ```
 
 ### Workflow Description
 
 | Stage | Activity | Expected Output |
 |---|---|---|
-| 1 | Architecture Selection | SC and Octet-Truss selected |
-| 2 | CAD Modelling | 3D lattice models |
-| 3 | Design Parameter Definition | Common nominal design parameters |
+| 1 | Lattice Architecture Selection | Simple Cubic and Octet-Truss |
+| 2 | CAD Modelling | 3D lattice CAD models |
+| 3 | Design Parameter Definition | Common nominal envelope and strut diameter |
 | 4 | Geometric Inspection | Member arrangement and connectivity |
-| 5 | CAD Property Extraction | Volume, area, mass and body count |
-| 6 | Comparative Calculations | Relative density, void fraction and SA/V |
-| 7 | Result Interpretation | Preliminary geometric comparison |
-| 8 | Future Manufacturing Evaluation | STL, FDM fabrication and testing |
+| 5 | CAD Property Extraction | Solid volume, surface area, mass and body count |
+| 6 | Comparative Calculations | Relative density, void fraction and SA/V ratio |
+| 7 | Comparative Analysis | Preliminary geometric comparison |
+| 8 | Geometry and Data Validation | Verified CAD measurements |
+| 9 | STL Export and Slicing | Printable model files and slicing information |
+| 10 | FDM Fabrication | Physical lattice specimens |
+| 11 | Dimensional Inspection | Print quality and dimensional deviations |
+| 12 | Mechanical Testing | Load-displacement and mechanical performance data |
 
-### Step 1: Architecture Selection
+### Current Implementation
 
-Selected Simple Cubic and Octet-Truss as two geometrically different lattice architectures.
+**Completed / Preliminary Work**
 
-### Step 2: CAD Modelling
+1. Selected Simple Cubic and Octet-Truss architectures.
+2. Created both CAD models using Autodesk Fusion 360.
+3. Defined common nominal design parameters.
+4. Inspected the member arrangements.
+5. Extracted preliminary CAD properties.
+6. Calculated relative density, void fraction and surface-area-to-volume ratio.
+7. Organised preliminary comparison data in Excel.
 
-Created the two lattice geometries using Autodesk Fusion 360.
+**Pending Validation and Future Work**
 
-### Step 3: Design Parameter Definition
+1. Independently validate CAD geometry, volume and surface area.
+2. Verify member counts, node counts and total strut length.
+3. Export validated models into STL format.
+4. Evaluate printability using a suitable slicer.
+5. Fabricate specimens using FDM.
+6. Examine dimensional accuracy and manufacturing defects.
+7. Conduct mechanical testing and compare experimental results.
 
-Maintained a common nominal envelope and nominal strut diameter.
-
-### Step 4: Geometric Inspection
-
-Identified the member arrangements in both models:
-
-- Straight members in the Simple Cubic model.
-- Straight and diagonal members in the Octet-Truss model.
-
-### Step 5: CAD Property Extraction
-
-Collected the following properties from Fusion 360:
-
-- Solid volume
-- Surface area
-- Physical material assignment
-- Assigned material density
-- CAD-reported mass
-- Number of bodies
-
-### Step 6: Comparative Calculations
-
-Calculated relative density, void fraction, and surface-area-to-volume ratio.
-
-### Step 7: Result Interpretation
-
-Compared the geometric characteristics and preliminary material-utilization indicators.
-
-### Step 8: Future Manufacturing Evaluation
-
-The next phase will involve STL export, slicing, FDM fabrication, and printability assessment.
+*Note: The current project is at the preliminary CAD-based comparison stage. The validation, fabrication and mechanical testing stages are planned future activities and should not be interpreted as completed experiments.*
 
 ## 8. Mathematical Calculations
 
@@ -370,7 +362,7 @@ The suitability of a lattice architecture for any application depends on its mec
 ### Additive Manufacturing
 
 - Export both CAD models into STL format.
-- Evaluate printability using an appropriate slicer
+- Evaluate printability using an appropriate slicer.
 - Fabricate both architectures using FDM.
 - Compare actual filament consumption and print time.
 - Investigate support requirements and dimensional accuracy.
@@ -411,34 +403,17 @@ CAD-Based-Comparative-Analysis-of-Lattice-Structures/
 ├── README.md
 │
 ├── CAD_Models/
-│   ├── Simple_Cubic/
-│   │   ├── SC_Model.f3d
-│   │   └── SC_Model.stl
-│   │
-│   └── Octet_Truss/
-│       ├── Octet_Truss_Model.f3d
-│       └── Octet_Truss_Model.stl
+│   ├── SC_Model.stl
+│   └── Octet_Truss_Model.stl
 │
-├── CAD_References/
-│   └── Lattice_Orthographic_References_2D.dxf
-│
-├── Images/
-│   ├── SC_Isometric_View.png
-│   ├── Octet_Truss_Isometric_View.png
-│   ├── SC_Properties.png
-│   └── Octet_Properties.png
-│
-├── Data/
-│   └── CAD_Measurements.csv
-│
-├── Methodology/
-│   └── Measurement_Workflow.md
-│
-└── Results/
-    └── Preliminary_Comparison.md
+└── Images/
+    ├── SC_Isometric_View.png
+    ├── Octet_Truss_Isometric_View.png
+    ├── SC_Properties.png
+    └── Octet_Properties.png
 ```
 
-*The directory structure represents the planned repository organisation. Include only files that have actually been created and verified.*
+*Only STL models and image files are included in the current repository structure. The editable Fusion 360 files and other working documents are not included.*
 
 ## 16. Project Status
 
