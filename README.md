@@ -316,6 +316,32 @@ The reported solid volumes and surface areas are preliminary CAD measurements. T
 
 Fusion 360 currently assigns Steel to both models. Consequently, the reported masses are Steel-based CAD values. They must not be interpreted as PLA printing masses.
 
+### Excel Comparison Workbook
+
+The comparative calculations, charts, and research observations are organised in the Excel workbook [`SC_vs_Octet_Truss_Lattice_Comparison.xlsx`](Data/SC_vs_Octet_Truss_Lattice_Comparison.xlsx). The workbook contains three sheets:
+
+**Sheet 1 — `SC vs Octet-Truss Comparison`**
+
+- Contains all 16 CAD parameters for both lattice structures, along with **Material Saving vs. Solid Envelope (%)**.
+- Uses live Excel formulas for calculated parameters:
+  - Relative Density: `=C10/C6*100`
+  - Void Fraction: `=100-C12`
+  - Material Saving: `=100-C12`
+  - Surface Area / Solid Volume: `=C11/C10`
+
+**Sheet 2 — `Comparison Charts`**
+
+- Links directly to the values in Sheet 1.
+- Includes five Clustered Column charts covering Solid Volume, Surface Area, Relative Density, Void Fraction, and Surface Area-to-Volume Ratio.
+
+**Sheet 3 — `Research Observations`**
+
+- Uses dynamic `=IF(...)` formulas referencing Sheet 1 to check and present the comparison results.
+- Includes quantitative deltas between the SC and Octet-Truss models.
+- Summarises the corresponding geometric observations and potential engineering implications.
+
+*Note: The workbook calculations are based on the preliminary CAD inputs reported in this study. The formulas and observations do not independently validate the CAD geometry or establish mechanical performance. The Material Saving vs. Solid Envelope value is a geometric comparison and should not be interpreted as proven material savings at equivalent mechanical performance.*
+
 ## 10. Advantages of the Study
 
 - Common nominal envelope for both architectures.
@@ -392,7 +418,7 @@ The suitability of a lattice architecture for any application depends on its mec
 | Autodesk Fusion 360 | CAD modelling and geometric inspection |
 | STL | 3D printing model format |
 | DXF | 2D geometry reference |
-| Microsoft Excel | Comparative calculations and charts |
+| Microsoft Excel | Formula-based comparative calculations, five charts, and research observations |
 | FDM 3D Printing | Proposed future fabrication |
 
 ## 15. Repository Structure
@@ -406,14 +432,17 @@ CAD-Based-Comparative-Analysis-of-Lattice-Structures/
 │   ├── SC_Model.stl
 │   └── Octet_Truss_Model.stl
 │
-└── Images/
-    ├── SC_Isometric_View.png
-    ├── Octet_Truss_Isometric_View.png
-    ├── SC_Properties.png
-    └── Octet_Properties.png
+├── Images/
+│   ├── SC_Isometric_View.png
+│   ├── Octet_Truss_Isometric_View.png
+│   ├── SC_Properties.png
+│   └── Octet_Properties.png
+│
+└── Data/
+    └── SC_vs_Octet_Truss_Lattice_Comparison.xlsx
 ```
 
-*Only STL models and image files are included in the current repository structure. The editable Fusion 360 files and other working documents are not included.*
+*The repository includes the STL models, supporting images, and the three-sheet Excel comparison workbook. The editable Fusion 360 source files are not included in this structure.*
 
 ## 16. Project Status
 
@@ -424,6 +453,7 @@ CAD-Based-Comparative-Analysis-of-Lattice-Structures/
 - [x] Preliminary CAD properties collected.
 - [x] Relative density calculated.
 - [x] Preliminary comparison data organised in Excel.
+- [x] Three-sheet Excel workbook prepared with comparison formulas, charts, and research observations.
 - [ ] Independent geometry and volume validation.
 - [ ] Final member and node count verification.
 - [ ] Final total strut length calculation.
